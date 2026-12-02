@@ -76,8 +76,10 @@ export default function Register() {
 
             if (error) {
                 setErrorMessage(error.message);
+            } else if (data.user && data.user.identities && data.user.identities.length === 0) {
+                setErrorMessage("Este correo ya está registrado. Intenta iniciar sesión o recuperar tu contraseña.");
             } else {
-                setSuccesMessage("¡Cuenta creada con éxito!");
+                setSuccesMessage("¡Cuenta creada con éxito! Revisa tu correo electrónico para confirmar.");
                 setNameValue("");
                 setEmailValue("");
                 setPasswordValue("");
